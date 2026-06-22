@@ -1,23 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import { Provider } from "react-redux";
+import store from "./store/store";
+import Home from "./pages/home";
+import Login from "./pages/login";
+import SignUp from "./pages/signUp";
+import { Routes, Route } from "react-router";
+import {
+  basketRoute,
+  homeRoute,
+  loginRoute,
+  signUpRoute,
+} from "./constant/routes";
+import Basket from "./pages/basket";
+import { Toaster } from "react-hot-toast";
+import { STORAGELOGIN } from "./constant";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Provider store={store}>
+        <Routes>
+          <Route path={homeRoute} element={<Home />} />
+          <Route path={loginRoute} element={<Login />} />
+          <Route path={signUpRoute} element={<SignUp />} />
+
+          <Route
+            path={basketRoute}
+            element={
+              JSON.parse(localStorage.getItem(STORAGELOGIN) || "false") ? (
+                <Basket />
+              ) : (
+                <Login />
+              )
+            }
+          />
+        </Routes>
+      </Provider>
+      <Toaster />
     </div>
   );
 }
